@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #180029;
+  --card: #1e0035;
+  --primary: #7700CC;
+  --secondary: #F4743B;
+  --text: #EEF0F2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 { font-family: 'League Spartan', sans-serif; }
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(119, 0, 204, 0.25);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card-glow {
+  box-shadow: 0 0 20px rgba(119, 0, 204, 0.15), inset 0 1px 0 rgba(119, 0, 204, 0.2);
+}
+
+.kpi-value {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+.btn-primary:hover { background: #8f00f0; box-shadow: 0 0 16px rgba(119, 0, 204, 0.5); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(119, 0, 204, 0.4);
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--primary); background: rgba(119, 0, 204, 0.1); }
+
+.btn-danger {
+  background: transparent;
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-danger:hover { background: rgba(255, 107, 107, 0.1); border-color: #ff6b6b; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--card);
+  border: 1px solid rgba(119, 0, 204, 0.4);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 60px rgba(119, 0, 204, 0.2);
+}
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-label {
+  display: block;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(238, 240, 242, 0.6);
+  margin-bottom: 0.4rem;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(119, 0, 204, 0.08);
+  border: 1px solid rgba(119, 0, 204, 0.3);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(119, 0, 204, 0.15); }
+
+.progress-bar-track {
+  background: rgba(119, 0, 204, 0.15);
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #a040ff);
+  transition: width 0.6s ease;
+}
+
+.table-container { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+thead tr { border-bottom: 1px solid rgba(119, 0, 204, 0.3); }
+th {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(238, 240, 242, 0.5);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(119, 0, 204, 0.1);
+  color: var(--text);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(119, 0, 204, 0.05); }
+
+.goal-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(119, 0, 204, 0.4);
+  color: var(--text);
+  font-size: 0.9rem;
+  width: 60px;
+  text-align: center;
+  outline: none;
+  padding: 2px 4px;
+}
+.goal-input:focus { border-bottom-color: var(--primary); }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { opacity: 0.4; }
